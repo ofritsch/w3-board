@@ -1,7 +1,7 @@
 # w3rkraum Auftragsboard
 
 ```
-w3rkraum Auftragsboard – aktueller Stand: Version 1.17 (26.11.2026)
+w3rkraum Auftragsboard – aktueller Stand: Version 1.18 (28.12.2026)
 ===================================================================
 
 Dieses Repository ist der Stand, der auf w3-planung-test.netlify.app läuft.
@@ -105,4 +105,12 @@ Versionen
                    (geholt per GitHub-Aufgabe .github/workflows/vendor.yml).
                    Nötig für den Betrieb ohne Internet im Selbstbetrieb, ohne
                    Google-Fonts-Abruf auch besser für den Datenschutz
+  1.18 28.12.2026  Ansicht „Unterwegs“ (am Handy automatisch): Termine der
+                   nächsten 14 Tage mit Navigation und Anrufen, offene Aufgaben,
+                   Aufträge und Produktion; Projekt-Karte mit Foto, Dokumenten,
+                   Aufgaben. Bereich „unterwegs“ in board_team (nur diese
+                   Ansicht, Datenbank lässt nur Aufgaben, Fotos und Dokumente
+                   zu; supabase/update-1.18-unterwegs.sql). Ohne Netz: letzter
+                   Stand zum Ansehen. Mac-App (.dmg) im Ordner desktop/ mit
+                   Adresse und QR-Code fürs Handy im WLAN
 ```

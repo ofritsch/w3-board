@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Einstellungen</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
+<style>
+:root{--bg:#ECEDEE;--sf:#fff;--tx:#1F2326;--mu:#555B61;--bd:#C9CCCF;--ac:#2B2F33;--ok:#2F8A5B;--no:#C2362B}
+@media (prefers-color-scheme:dark){:root{--bg:#17191B;--sf:#24272A;--tx:#E8EAEC;--mu:#A6ACB2;--bd:#41464B;--ac:#D5D8DB}}
+body{margin:0;padding:20px;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,"IBM Plex Sans",sans-serif}
+h1{font-size:18px;margin:0 0 4px}.mu{color:var(--mu)}label{display:block;margin-top:12px;font-size:12px;color:var(--mu)}
+textarea,input{width:100%;box-sizing:border-box;font:13px ui-monospace,Menlo,monospace;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--sf);color:var(--tx)}
+textarea{height:90px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;padding:7px 14px;border-radius:6px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);cursor:pointer}
+button.p{background:var(--ac);color:var(--bg);border-color:var(--ac)}.st{font-weight:600;margin-top:12px}.st.ok{color:var(--ok)}.st.no{color:var(--no)}
+</style></head><body>
+<h1>Einstellungen</h1>
+<p class="mu">Verbindung zur Datenbank (Supabase im Docker auf diesem Mac).</p>
+<label for="key">Öffentlicher Schlüssel ANON_KEY</label>
+<textarea id="key" spellcheck="false" placeholder="eyJhbGciOi…"></textarea>
+<p class="mu" id="envh"></p>
+<p><button id="env">Aus der Supabase-Datei .env übernehmen</button></p>
+<p class="mu">Nur den ANON_KEY eintragen, niemals den SERVICE_ROLE_KEY.</p>
+<div class="row"><div><label for="db">Port der Datenbank</label><input id="db" type="number" min="1" max="65535"></div>
+<div><label for="po">Port des Boards (fürs Handy)</label><input id="po" type="number" min="1024" max="65535"></div></div>
+<div id="st" class="st"></div>
+<p style="margin-top:16px;display:flex;gap:8px"><button class="p" id="sv">Speichern</button><button id="cl">Schließen</button></p>
+<script src="einstellungen.js"></script>
+</body></html>

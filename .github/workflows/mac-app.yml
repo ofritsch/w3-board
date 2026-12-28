@@ -1,0 +1,61 @@
+# Baut die Mac-App "w3rkraum Board" als .dmg (Intel und Apple-Chip)
+# und legt sie als Vorab-Version unter "Releases" ab.
+name: Mac-App bauen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [b1-app, main]
+    paths:
+      - "desktop/**"
+      - "site/**"
+      - ".github/workflows/mac-app.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mac-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Abhängigkeiten
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: App bauen
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm run dist
+
+      - name: Dateien
+        working-directory: desktop/dist
+        run: ls -la
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w3rkraum-Board-dmg
+          path: desktop/dist/*.dmg
+          retention-days: 30
+
+      - name: Als Vorab-Version veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./desktop/package.json').version")
+          TAG="app-$V-${GITHUB_REF_NAME//\//-}"
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" desktop/dist/*.dmg \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "w3rkraum Board $V (Mac, Zweig $GITHUB_REF_NAME)" \
+            --notes "Mac-App zum Testen. Intel-Mac: Datei mit x64 laden. Mac mit Apple-Chip (M1 bis M5): Datei mit arm64 laden. Die App ist nicht von Apple signiert: beim ersten Öffnen unter Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“ bestätigen."
